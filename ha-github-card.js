@@ -2406,10 +2406,10 @@ var ht = 7, gt = 10, _t = 3e4, vt = 1e4, yt = 3, $ = class extends P {
 		};
 	}
 	connectedCallback() {
-		super.connectedCallback(), this._scheduleMidnightRefresh(), this._requestKey = void 0, this._refresh();
+		super.connectedCallback(), this._scheduleMidnightRefresh(), this._requestKey = void 0, this._retryAt = 0, this._refresh();
 	}
 	disconnectedCallback() {
-		super.disconnectedCallback(), clearTimeout(this._midnightTimer), this._midnightTimer = void 0, this._cancelReconcile(), this._requestKey = void 0, this._requestId += 1;
+		super.disconnectedCallback(), clearTimeout(this._midnightTimer), this._midnightTimer = void 0, clearTimeout(this._retryTimer), this._retryTimer = void 0, this._cancelReconcile(), this._requestKey = void 0, this._requestId += 1;
 	}
 	_cancelReconcile() {
 		clearTimeout(this._reconcileTimer), this._reconcileTimer = void 0;
@@ -2437,18 +2437,20 @@ var ht = 7, gt = 10, _t = 3e4, vt = 1e4, yt = 3, $ = class extends P {
 		if (!e || !this.isConnected) return;
 		let { range: t, metrics: n } = this._resolved(), r = n.map((e) => this.sources[e]).filter((e) => !!e);
 		if (r.length === 0) {
-			this._requestKey = void 0, this._requestId += 1, this._cancelReconcile(), this._loadState = "no-sources";
+			this._requestKey = void 0, this._requestId += 1, this._cancelReconcile(), clearTimeout(this._retryTimer), this._retryTimer = void 0, this._retryAt = 0, this._loadState = "no-sources";
 			return;
 		}
 		this._live.observe(e.states, r);
 		let i = /* @__PURE__ */ new Date(), a = `${n.join(",")}#${Qe(e, r, t, i)}`;
 		if (a === this._requestKey || this._loadState === "error" && Date.now() < this._retryAt) return;
-		a !== this._reconcileKey && (this._cancelReconcile(), this._reconcileKey = a, this._reconcileAttempts = 0), this._requestKey = a;
+		clearTimeout(this._retryTimer), this._retryTimer = void 0, a !== this._reconcileKey && (this._cancelReconcile(), this._reconcileKey = a, this._reconcileAttempts = 0), this._requestKey = a;
 		let o = ++this._requestId;
 		this._loadState !== "ready" && (this._loadState = "loading"), $e(e, r, t, i).then((s) => {
 			o === this._requestId && (this._live.prune(s), this._days = Ze(Xe(s, this._live.entries()), this.sources, n, t, i), this._loadState = "ready", Ye(s, e.states, r) && this._scheduleReconcile(a));
-		}).catch(() => {
-			o === this._requestId && (this._requestKey = void 0, this._retryAt = Date.now() + _t, this._loadState = "error");
+		}).catch((e) => {
+			o === this._requestId && (console.error("[ha-github-card] Unable to load activity history", e), this._requestKey = void 0, this._retryAt = Date.now() + _t, this._loadState = "error", this._retryTimer = setTimeout(() => {
+				this._retryTimer = void 0, this._refresh();
+			}, _t));
 		});
 	}
 	render() {
@@ -2575,21 +2577,21 @@ var ht = 7, gt = 10, _t = 3e4, vt = 1e4, yt = 3, $ = class extends P {
     `;
 	}
 	_formatDay(e) {
-		let t = this.hass?.language;
+		let t = this.hass?.language?.replaceAll("_", "-");
 		return this._days.length <= ht ? e.toLocaleDateString(t, { weekday: "short" }) : e.toLocaleDateString(t, {
 			day: "numeric",
 			month: "numeric"
 		});
 	}
 	_todayLabel() {
-		let e = this.hass?.language, t = new Intl.RelativeTimeFormat(e, { numeric: "auto" }).format(0, "day");
+		let e = this.hass?.language?.replaceAll("_", "-"), t = new Intl.RelativeTimeFormat(e, { numeric: "auto" }).format(0, "day");
 		return t.charAt(0).toLocaleUpperCase(e) + t.slice(1);
 	}
 	_axisLabel(e) {
 		return e.inProgress ? this._todayLabel() : this._formatDay(e.date);
 	}
 	_dayName(e, t) {
-		let n = e.date.toLocaleDateString(this.hass?.language, t);
+		let n = e.date.toLocaleDateString(this.hass?.language?.replaceAll("_", "-"), t);
 		return e.inProgress ? `${n} (${this._todayLabel()}, in progress)` : n;
 	}
 	_dayTooltip(e, t) {
@@ -2852,7 +2854,7 @@ var ht = 7, gt = 10, _t = 3e4, vt = 1e4, yt = 3, $ = class extends P {
 q([F({ attribute: !1 }), K("design:type", Object)], $.prototype, "hass", void 0), q([F({ attribute: !1 }), K("design:type", typeof Partial > "u" ? Object : Partial)], $.prototype, "sources", void 0), q([F({ attribute: !1 }), K("design:type", Object)], $.prototype, "options", void 0), q([I(), K("design:type", Array)], $.prototype, "_days", void 0), q([I(), K("design:type", Object)], $.prototype, "_loadState", void 0);
 // src/index.ts
 var bt = "https://github.com/dmoo500/ha-github-card";
-console.info("%c GITHUB-CARD %c 0.1.2 ", "color: white; background: #24292e; font-weight: 700;", "color: #24292e; background: white; font-weight: 700;");
+console.info("%c GITHUB-CARD %c 0.1.3-beta.1 ", "color: white; background: #24292e; font-weight: 700;", "color: #24292e; background: white; font-weight: 700;");
 var xt = [
 	["ha-github-activity-chart", $],
 	["ha-github-card", Y],

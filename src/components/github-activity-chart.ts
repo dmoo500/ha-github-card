@@ -66,6 +66,7 @@ export class GithubActivityChart extends LitElement {
   /** Identifies the latest fetch; older or detached responses are ignored. */
   private _requestId = 0;
   private _retryAt = 0;
+  private _retryTimer?: ReturnType<typeof setTimeout>;
   private _midnightTimer?: ReturnType<typeof setTimeout>;
   private _reconcileTimer?: ReturnType<typeof setTimeout>;
   private _reconcileKey?: string;
@@ -77,6 +78,7 @@ export class GithubActivityChart extends LitElement {
     this._scheduleMidnightRefresh();
     // Timers are cleared while detached; fetch again after re-attaching
     this._requestKey = undefined;
+    this._retryAt = 0;
     this._refresh();
   }
 
@@ -84,6 +86,8 @@ export class GithubActivityChart extends LitElement {
     super.disconnectedCallback();
     clearTimeout(this._midnightTimer);
     this._midnightTimer = undefined;
+    clearTimeout(this._retryTimer);
+    this._retryTimer = undefined;
     this._cancelReconcile();
     // Ignore responses that arrive while detached
     this._requestKey = undefined;
@@ -155,6 +159,9 @@ export class GithubActivityChart extends LitElement {
       this._requestKey = undefined;
       this._requestId += 1;
       this._cancelReconcile();
+      clearTimeout(this._retryTimer);
+      this._retryTimer = undefined;
+      this._retryAt = 0;
       this._loadState = "no-sources";
       return;
     }
@@ -165,6 +172,8 @@ export class GithubActivityChart extends LitElement {
     if (key === this._requestKey) return;
     // hass updates arrive frequently; throttle retries after a failure
     if (this._loadState === "error" && Date.now() < this._retryAt) return;
+    clearTimeout(this._retryTimer);
+    this._retryTimer = undefined;
     if (key !== this._reconcileKey) {
       this._cancelReconcile();
       this._reconcileKey = key;
@@ -190,12 +199,19 @@ export class GithubActivityChart extends LitElement {
           this._scheduleReconcile(key);
         }
       })
-      .catch(() => {
+      .catch((error: unknown) => {
         if (requestId !== this._requestId) return;
-        // Allow a later update to retry (the helper evicts failed requests)
+        console.error(
+          "[ha-github-card] Unable to load activity history",
+          error,
+        );
         this._requestKey = undefined;
         this._retryAt = Date.now() + RETRY_DELAY_MS;
         this._loadState = "error";
+        this._retryTimer = setTimeout(() => {
+          this._retryTimer = undefined;
+          this._refresh();
+        }, RETRY_DELAY_MS);
       });
   }
 
@@ -422,7 +438,7 @@ export class GithubActivityChart extends LitElement {
   }
 
   private _formatDay(date: Date): string {
-    const locale = this.hass?.language;
+    const locale = this.hass?.language?.replaceAll("_", "-");
     return this._days.length <= MAX_DAYS_WITH_WEEKDAY_LABELS
       ? date.toLocaleDateString(locale, { weekday: "short" })
       : date.toLocaleDateString(locale, { day: "numeric", month: "numeric" });
@@ -430,7 +446,7 @@ export class GithubActivityChart extends LitElement {
 
   /** Localized "Today" (e.g. "Heute"), via the browser's Intl data. */
   private _todayLabel(): string {
-    const locale = this.hass?.language;
+    const locale = this.hass?.language?.replaceAll("_", "-");
     const label = new Intl.RelativeTimeFormat(locale, {
       numeric: "auto",
     }).format(0, "day");
@@ -442,7 +458,10 @@ export class GithubActivityChart extends LitElement {
   }
 
   private _dayName(day: ActivityDay, options: Intl.DateTimeFormatOptions) {
-    const date = day.date.toLocaleDateString(this.hass?.language, options);
+    const date = day.date.toLocaleDateString(
+      this.hass?.language?.replaceAll("_", "-"),
+      options,
+    );
     return day.inProgress
       ? `${date} (${this._todayLabel()}, in progress)`
       : date;

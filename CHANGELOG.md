@@ -2,6 +2,13 @@
 
 All notable changes to this project are documented in this file.
 
+## [0.1.3-beta.1]
+
+### Fixed
+
+- Activity charts retry automatically after a temporary history loading error.
+- Activity chart dates work with language codes such as `de_CH`.
+
 ## [0.1.2] - 2026-11-22
 
 Maintenance release. The cards and their configuration are unchanged; no migration is needed.
