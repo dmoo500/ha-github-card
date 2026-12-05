@@ -1,6 +1,6 @@
 # ha-github-card
 
-[![HACS](https://img.shields.io/badge/HACS-Custom-orange.svg)](https://github.com/hacs/integration)
+[![Home Assistant Marketplace](https://img.shields.io/badge/Home%20Assistant-Marketplace-blue.svg)](https://www.home-assistant.io/integrations/marketplace/)
 [![Latest release](https://img.shields.io/github/v/release/dmoo500/ha-github-card)](https://github.com/dmoo500/ha-github-card/releases)
 [![License](https://img.shields.io/github/license/dmoo500/ha-github-card)](LICENSE)
 [![Issues](https://img.shields.io/github/issues-raw/dmoo500/ha-github-card)](https://github.com/dmoo500/ha-github-card/issues)
@@ -46,15 +46,17 @@ A custom [Home Assistant](https://www.home-assistant.io/) Lovelace card that dis
 
 ## Installation
 
-### HACS (recommended)
+### Home Assistant Marketplace (recommended)
 
-[![Open your Home Assistant instance and open a repository inside the Home Assistant Community Store.](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=dmoo500&repository=ha-github-card&category=lovelace)
+On Home Assistant 2026.11 and newer:
 
-1. Open HACS → Frontend → "+ Explore & download repositories"
-2. Search for **ha-github-card** and install
-3. Add the resource if needed: `/hacsfiles/ha-github-card/ha-github-card.js`
+1. Open **Settings → Marketplace** and search for **ha-github-card**.
+2. If it is not in the catalog, select **Add from link** and enter `https://github.com/dmoo500/ha-github-card`. Adding custom repositories requires a GitHub connection.
+3. Install the card and reload the browser. If you manage dashboard resources in YAML or need to add the resource manually, use `/local/community/ha-github-card/ha-github-card.js`.
 
-Pre-releases (e.g. `0.1.0-beta.1`) are only offered by HACS when *Show beta versions* is enabled for this repository.
+To receive pre-releases, enable the repository's **Pre-release** entity and turn on its switch under **Settings → Devices & services → Marketplace**.
+
+On Home Assistant versions before 2026.11, use [HACS](https://hacs.xyz/): search for the card or add the repository under **HACS → Custom repositories** as a dashboard/Lovelace repository. The HACS resource URL is `/hacsfiles/ha-github-card/ha-github-card.js`; enable **Show beta versions** to receive pre-releases.
 
 ### Manual
 
