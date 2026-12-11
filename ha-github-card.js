@@ -2850,7 +2850,7 @@ var pt = 7, mt = 10, ht = 3e4, gt = 1e4, _t = 3, $ = class extends F {
 Y([I({ attribute: !1 }), J("design:type", Object)], $.prototype, "hass", void 0), Y([I({ attribute: !1 }), J("design:type", typeof Partial > "u" ? Object : Partial)], $.prototype, "sources", void 0), Y([I({ attribute: !1 }), J("design:type", Object)], $.prototype, "options", void 0), Y([L(), J("design:type", Array)], $.prototype, "_days", void 0), Y([L(), J("design:type", Object)], $.prototype, "_loadState", void 0);
 // src/index.ts
 var vt = "https://github.com/dmoo500/ha-github-card";
-console.info("%c GITHUB-CARD %c 0.1.3 ", "color: white; background: #24292e; font-weight: 700;", "color: #24292e; background: white; font-weight: 700;");
+console.info("%c GITHUB-CARD %c 0.1.4 ", "color: white; background: #24292e; font-weight: 700;", "color: #24292e; background: white; font-weight: 700;");
 var yt = [
 	["ha-github-activity-chart", $],
 	["ha-github-card", st],
