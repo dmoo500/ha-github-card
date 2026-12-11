@@ -1,4 +1,4 @@
-// node_modules/@lit/reactive-element/css-tag.js
+// ../../../../Projects/ha-github-card/node_modules/@lit/reactive-element/css-tag.js
 var e = globalThis, t = e.ShadowRoot && (e.ShadyCSS === void 0 || e.ShadyCSS.nativeShadow) && "adoptedStyleSheets" in Document.prototype && "replace" in CSSStyleSheet.prototype, n = Symbol(), r = /* @__PURE__ */ new WeakMap(), i = class {
 	constructor(e, t, r) {
 		if (this._$cssResult$ = !0, r !== n) throw Error("CSSResult is not constructable. Use `unsafeCSS` or `css` instead.");
@@ -58,23 +58,23 @@ var e = globalThis, t = e.ShadowRoot && (e.ShadyCSS === void 0 || e.ShadyCSS.nat
 		}
 		return n;
 	}
-}, oe = (e, t) => !l(e, t), se = {
+}, h = (e, t) => !l(e, t), oe = {
 	attribute: !0,
 	type: String,
 	converter: m,
 	reflect: !1,
 	useDefault: !1,
-	hasChanged: oe
+	hasChanged: h
 };
 Symbol.metadata ??= Symbol("metadata"), f.litPropertyMetadata ??= /* @__PURE__ */ new WeakMap();
-var h = class extends HTMLElement {
+var g = class extends HTMLElement {
 	static addInitializer(e) {
 		this._$Ei(), (this.l ??= []).push(e);
 	}
 	static get observedAttributes() {
 		return this.finalize(), this._$Eh && [...this._$Eh.keys()];
 	}
-	static createProperty(e, t = se) {
+	static createProperty(e, t = oe) {
 		if (t.state && (t.attribute = !1), this._$Ei(), this.prototype.hasOwnProperty(e) && ((t = Object.create(t)).wrapped = !0), this.elementProperties.set(e, t), !t.noAccessor) {
 			let n = Symbol(), r = this.getPropertyDescriptor(e, n, t);
 			r !== void 0 && u(this.prototype, e, r);
@@ -100,7 +100,7 @@ var h = class extends HTMLElement {
 		};
 	}
 	static getPropertyOptions(e) {
-		return this.elementProperties.get(e) ?? se;
+		return this.elementProperties.get(e) ?? oe;
 	}
 	static _$Ei() {
 		if (this.hasOwnProperty(p("elementProperties"))) return;
@@ -187,7 +187,7 @@ var h = class extends HTMLElement {
 	requestUpdate(e, t, n, r = !1, i) {
 		if (e !== void 0) {
 			let a = this.constructor;
-			if (!1 === r && (i = this[e]), n ??= a.getPropertyOptions(e), !((n.hasChanged ?? oe)(i, t) || n.useDefault && n.reflect && i === this._$Ej?.get(e) && !this.hasAttribute(a._$Eu(e, n)))) return;
+			if (!1 === r && (i = this[e]), n ??= a.getPropertyOptions(e), !((n.hasChanged ?? h)(i, t) || n.useDefault && n.reflect && i === this._$Ej?.get(e) && !this.hasAttribute(a._$Eu(e, n)))) return;
 			this.C(e, t, n);
 		}
 		!1 === this.isUpdatePending && (this._$ES = this._$EP());
@@ -251,88 +251,88 @@ var h = class extends HTMLElement {
 	updated(e) {}
 	firstUpdated(e) {}
 };
-h.elementStyles = [], h.shadowRootOptions = { mode: "open" }, h[p("elementProperties")] = /* @__PURE__ */ new Map(), h[p("finalized")] = /* @__PURE__ */ new Map(), ae?.({ ReactiveElement: h }), (f.reactiveElementVersions ??= []).push("2.1.2");
-// node_modules/lit-html/lit-html.js
-var g = globalThis, ce = (e) => e, _ = g.trustedTypes, le = _ ? _.createPolicy("lit-html", { createHTML: (e) => e }) : void 0, ue = "$lit$", v = `lit$${Math.random().toFixed(9).slice(2)}$`, de = "?" + v, fe = `<${de}>`, y = document, b = () => y.createComment(""), x = (e) => e === null || typeof e != "object" && typeof e != "function", pe = Array.isArray, me = (e) => pe(e) || typeof e?.[Symbol.iterator] == "function", he = "[ 	\n\f\r]", S = /<(?:(!--|\/[^a-zA-Z])|(\/?[a-zA-Z][^>\s]*)|(\/?$))/g, ge = /-->/g, _e = />/g, C = RegExp(`>|${he}(?:([^\\s"'>=/]+)(${he}*=${he}*(?:[^ \t\n\f\r"'\`<>=]|("|')|))|$)`, "g"), ve = /'/g, ye = /"/g, be = /^(?:script|style|textarea|title)$/i, xe = (e) => (t, ...n) => ({
+g.elementStyles = [], g.shadowRootOptions = { mode: "open" }, g[p("elementProperties")] = /* @__PURE__ */ new Map(), g[p("finalized")] = /* @__PURE__ */ new Map(), ae?.({ ReactiveElement: g }), (f.reactiveElementVersions ??= []).push("2.1.2");
+// ../../../../Projects/ha-github-card/node_modules/lit-html/lit-html.js
+var _ = globalThis, se = (e) => e, v = _.trustedTypes, ce = v ? v.createPolicy("lit-html", { createHTML: (e) => e }) : void 0, le = "$lit$", y = `lit$${Math.random().toFixed(9).slice(2)}$`, ue = "?" + y, de = `<${ue}>`, b = document, x = () => b.createComment(""), S = (e) => e === null || typeof e != "object" && typeof e != "function", fe = Array.isArray, pe = (e) => fe(e) || typeof e?.[Symbol.iterator] == "function", me = "[ 	\n\f\r]", C = /<(?:(!--|\/[^a-zA-Z])|(\/?[a-zA-Z][^>\s]*)|(\/?$))/g, he = /-->/g, ge = />/g, w = RegExp(`>|${me}(?:([^\\s"'>=/]+)(${me}*=${me}*(?:[^ \t\n\f\r"'\`<>=]|("|')|))|$)`, "g"), _e = /'/g, ve = /"/g, ye = /^(?:script|style|textarea|title)$/i, be = (e) => (t, ...n) => ({
 	_$litType$: e,
 	strings: t,
 	values: n
-}), w = xe(1), T = xe(2), E = Symbol.for("lit-noChange"), D = Symbol.for("lit-nothing"), Se = /* @__PURE__ */ new WeakMap(), O = y.createTreeWalker(y, 129);
-function Ce(e, t) {
-	if (!pe(e) || !e.hasOwnProperty("raw")) throw Error("invalid template strings array");
-	return le === void 0 ? t : le.createHTML(t);
+}), T = be(1), E = be(2), D = Symbol.for("lit-noChange"), O = Symbol.for("lit-nothing"), xe = /* @__PURE__ */ new WeakMap(), k = b.createTreeWalker(b, 129);
+function Se(e, t) {
+	if (!fe(e) || !e.hasOwnProperty("raw")) throw Error("invalid template strings array");
+	return ce === void 0 ? t : ce.createHTML(t);
 }
-var we = (e, t) => {
-	let n = e.length - 1, r = [], i, a = t === 2 ? "<svg>" : t === 3 ? "<math>" : "", o = S;
+var Ce = (e, t) => {
+	let n = e.length - 1, r = [], i, a = t === 2 ? "<svg>" : t === 3 ? "<math>" : "", o = C;
 	for (let t = 0; t < n; t++) {
 		let n = e[t], s, c, l = -1, u = 0;
-		for (; u < n.length && (o.lastIndex = u, c = o.exec(n), c !== null);) u = o.lastIndex, o === S ? c[1] === "!--" ? o = ge : c[1] === void 0 ? c[2] === void 0 ? c[3] !== void 0 && (o = C) : (be.test(c[2]) && (i = RegExp("</" + c[2], "g")), o = C) : o = _e : o === C ? c[0] === ">" ? (o = i ?? S, l = -1) : c[1] === void 0 ? l = -2 : (l = o.lastIndex - c[2].length, s = c[1], o = c[3] === void 0 ? C : c[3] === "\"" ? ye : ve) : o === ye || o === ve ? o = C : o === ge || o === _e ? o = S : (o = C, i = void 0);
-		let d = o === C && e[t + 1].startsWith("/>") ? " " : "";
-		a += o === S ? n + fe : l >= 0 ? (r.push(s), n.slice(0, l) + ue + n.slice(l) + v + d) : n + v + (l === -2 ? t : d);
+		for (; u < n.length && (o.lastIndex = u, c = o.exec(n), c !== null);) u = o.lastIndex, o === C ? c[1] === "!--" ? o = he : c[1] === void 0 ? c[2] === void 0 ? c[3] !== void 0 && (o = w) : (ye.test(c[2]) && (i = RegExp("</" + c[2], "g")), o = w) : o = ge : o === w ? c[0] === ">" ? (o = i ?? C, l = -1) : c[1] === void 0 ? l = -2 : (l = o.lastIndex - c[2].length, s = c[1], o = c[3] === void 0 ? w : c[3] === "\"" ? ve : _e) : o === ve || o === _e ? o = w : o === he || o === ge ? o = C : (o = w, i = void 0);
+		let d = o === w && e[t + 1].startsWith("/>") ? " " : "";
+		a += o === C ? n + de : l >= 0 ? (r.push(s), n.slice(0, l) + le + n.slice(l) + y + d) : n + y + (l === -2 ? t : d);
 	}
-	return [Ce(e, a + (e[n] || "<?>") + (t === 2 ? "</svg>" : t === 3 ? "</math>" : "")), r];
-}, k = class e {
+	return [Se(e, a + (e[n] || "<?>") + (t === 2 ? "</svg>" : t === 3 ? "</math>" : "")), r];
+}, A = class e {
 	constructor({ strings: t, _$litType$: n }, r) {
 		let i;
 		this.parts = [];
-		let a = 0, o = 0, s = t.length - 1, c = this.parts, [l, u] = we(t, n);
-		if (this.el = e.createElement(l, r), O.currentNode = this.el.content, n === 2 || n === 3) {
+		let a = 0, o = 0, s = t.length - 1, c = this.parts, [l, u] = Ce(t, n);
+		if (this.el = e.createElement(l, r), k.currentNode = this.el.content, n === 2 || n === 3) {
 			let e = this.el.content.firstChild;
 			e.replaceWith(...e.childNodes);
 		}
-		for (; (i = O.nextNode()) !== null && c.length < s;) {
+		for (; (i = k.nextNode()) !== null && c.length < s;) {
 			if (i.nodeType === 1) {
-				if (i.hasAttributes()) for (let e of i.getAttributeNames()) if (e.endsWith(ue)) {
-					let t = u[o++], n = i.getAttribute(e).split(v), r = /([.?@])?(.*)/.exec(t);
+				if (i.hasAttributes()) for (let e of i.getAttributeNames()) if (e.endsWith(le)) {
+					let t = u[o++], n = i.getAttribute(e).split(y), r = /([.?@])?(.*)/.exec(t);
 					c.push({
 						type: 1,
 						index: a,
 						name: r[2],
 						strings: n,
-						ctor: r[1] === "." ? Ee : r[1] === "?" ? De : r[1] === "@" ? Oe : M
+						ctor: r[1] === "." ? Te : r[1] === "?" ? Ee : r[1] === "@" ? De : N
 					}), i.removeAttribute(e);
-				} else e.startsWith(v) && (c.push({
+				} else e.startsWith(y) && (c.push({
 					type: 6,
 					index: a
 				}), i.removeAttribute(e));
-				if (be.test(i.tagName)) {
-					let e = i.textContent.split(v), t = e.length - 1;
+				if (ye.test(i.tagName)) {
+					let e = i.textContent.split(y), t = e.length - 1;
 					if (t > 0) {
-						i.textContent = _ ? _.emptyScript : "";
-						for (let n = 0; n < t; n++) i.append(e[n], b()), O.nextNode(), c.push({
+						i.textContent = v ? v.emptyScript : "";
+						for (let n = 0; n < t; n++) i.append(e[n], x()), k.nextNode(), c.push({
 							type: 2,
 							index: ++a
 						});
-						i.append(e[t], b());
+						i.append(e[t], x());
 					}
 				}
 			} else if (i.nodeType === 8) {
-				if (i.data === de) c.push({
+				if (i.data === ue) c.push({
 					type: 2,
 					index: a
 				});
 				else {
 					let e = -1;
-					for (; (e = i.data.indexOf(v, e + 1)) !== -1;) c.push({
+					for (; (e = i.data.indexOf(y, e + 1)) !== -1;) c.push({
 						type: 7,
 						index: a
-					}), e += v.length - 1;
+					}), e += y.length - 1;
 				}
 			}
 			a++;
 		}
 	}
 	static createElement(e, t) {
-		let n = y.createElement("template");
+		let n = b.createElement("template");
 		return n.innerHTML = e, n;
 	}
 };
-function A(e, t, n = e, r) {
-	if (t === E) return t;
-	let i = r === void 0 ? n._$Cl : n._$Co?.[r], a = x(t) ? void 0 : t._$litDirective$;
-	return i?.constructor !== a && (i?._$AO?.(!1), a === void 0 ? i = void 0 : (i = new a(e), i._$AT(e, n, r)), r === void 0 ? n._$Cl = i : (n._$Co ??= [])[r] = i), i !== void 0 && (t = A(e, i._$AS(e, t.values), i, r)), t;
+function j(e, t, n = e, r) {
+	if (t === D) return t;
+	let i = r === void 0 ? n._$Cl : n._$Co?.[r], a = S(t) ? void 0 : t._$litDirective$;
+	return i?.constructor !== a && (i?._$AO?.(!1), a === void 0 ? i = void 0 : (i = new a(e), i._$AT(e, n, r)), r === void 0 ? n._$Cl = i : (n._$Co ??= [])[r] = i), i !== void 0 && (t = j(e, i._$AS(e, t.values), i, r)), t;
 }
-var Te = class {
+var we = class {
 	constructor(e, t) {
 		this._$AV = [], this._$AN = void 0, this._$AD = e, this._$AM = t;
 	}
@@ -343,28 +343,28 @@ var Te = class {
 		return this._$AM._$AU;
 	}
 	u(e) {
-		let { el: { content: t }, parts: n } = this._$AD, r = (e?.creationScope ?? y).importNode(t, !0);
-		O.currentNode = r;
-		let i = O.nextNode(), a = 0, o = 0, s = n[0];
+		let { el: { content: t }, parts: n } = this._$AD, r = (e?.creationScope ?? b).importNode(t, !0);
+		k.currentNode = r;
+		let i = k.nextNode(), a = 0, o = 0, s = n[0];
 		for (; s !== void 0;) {
 			if (a === s.index) {
 				let t;
-				s.type === 2 ? t = new j(i, i.nextSibling, this, e) : s.type === 1 ? t = new s.ctor(i, s.name, s.strings, this, e) : s.type === 6 && (t = new ke(i, this, e)), this._$AV.push(t), s = n[++o];
+				s.type === 2 ? t = new M(i, i.nextSibling, this, e) : s.type === 1 ? t = new s.ctor(i, s.name, s.strings, this, e) : s.type === 6 && (t = new Oe(i, this, e)), this._$AV.push(t), s = n[++o];
 			}
-			a !== s?.index && (i = O.nextNode(), a++);
+			a !== s?.index && (i = k.nextNode(), a++);
 		}
-		return O.currentNode = y, r;
+		return k.currentNode = b, r;
 	}
 	p(e) {
 		let t = 0;
 		for (let n of this._$AV) n !== void 0 && (n.strings === void 0 ? n._$AI(e[t]) : (n._$AI(e, n, t), t += n.strings.length - 2)), t++;
 	}
-}, j = class e {
+}, M = class e {
 	get _$AU() {
 		return this._$AM?._$AU ?? this._$Cv;
 	}
 	constructor(e, t, n, r) {
-		this.type = 2, this._$AH = D, this._$AN = void 0, this._$AA = e, this._$AB = t, this._$AM = n, this.options = r, this._$Cv = r?.isConnected ?? !0;
+		this.type = 2, this._$AH = O, this._$AN = void 0, this._$AA = e, this._$AB = t, this._$AM = n, this.options = r, this._$Cv = r?.isConnected ?? !0;
 	}
 	get parentNode() {
 		let e = this._$AA.parentNode, t = this._$AM;
@@ -377,7 +377,7 @@ var Te = class {
 		return this._$AB;
 	}
 	_$AI(e, t = this) {
-		e = A(this, e, t), x(e) ? e === D || e == null || e === "" ? (this._$AH !== D && this._$AR(), this._$AH = D) : e !== this._$AH && e !== E && this._(e) : e._$litType$ === void 0 ? e.nodeType === void 0 ? me(e) ? this.k(e) : this._(e) : this.T(e) : this.$(e);
+		e = j(this, e, t), S(e) ? e === O || e == null || e === "" ? (this._$AH !== O && this._$AR(), this._$AH = O) : e !== this._$AH && e !== D && this._(e) : e._$litType$ === void 0 ? e.nodeType === void 0 ? pe(e) ? this.k(e) : this._(e) : this.T(e) : this.$(e);
 	}
 	O(e) {
 		return this._$AA.parentNode.insertBefore(e, this._$AB);
@@ -386,36 +386,36 @@ var Te = class {
 		this._$AH !== e && (this._$AR(), this._$AH = this.O(e));
 	}
 	_(e) {
-		this._$AH !== D && x(this._$AH) ? this._$AA.nextSibling.data = e : this.T(y.createTextNode(e)), this._$AH = e;
+		this._$AH !== O && S(this._$AH) ? this._$AA.nextSibling.data = e : this.T(b.createTextNode(e)), this._$AH = e;
 	}
 	$(e) {
-		let { values: t, _$litType$: n } = e, r = typeof n == "number" ? this._$AC(e) : (n.el === void 0 && (n.el = k.createElement(Ce(n.h, n.h[0]), this.options)), n);
+		let { values: t, _$litType$: n } = e, r = typeof n == "number" ? this._$AC(e) : (n.el === void 0 && (n.el = A.createElement(Se(n.h, n.h[0]), this.options)), n);
 		if (this._$AH?._$AD === r) this._$AH.p(t);
 		else {
-			let e = new Te(r, this), n = e.u(this.options);
+			let e = new we(r, this), n = e.u(this.options);
 			e.p(t), this.T(n), this._$AH = e;
 		}
 	}
 	_$AC(e) {
-		let t = Se.get(e.strings);
-		return t === void 0 && Se.set(e.strings, t = new k(e)), t;
+		let t = xe.get(e.strings);
+		return t === void 0 && xe.set(e.strings, t = new A(e)), t;
 	}
 	k(t) {
-		pe(this._$AH) || (this._$AH = [], this._$AR());
+		fe(this._$AH) || (this._$AH = [], this._$AR());
 		let n = this._$AH, r, i = 0;
-		for (let a of t) i === n.length ? n.push(r = new e(this.O(b()), this.O(b()), this, this.options)) : r = n[i], r._$AI(a), i++;
+		for (let a of t) i === n.length ? n.push(r = new e(this.O(x()), this.O(x()), this, this.options)) : r = n[i], r._$AI(a), i++;
 		i < n.length && (this._$AR(r && r._$AB.nextSibling, i), n.length = i);
 	}
 	_$AR(e = this._$AA.nextSibling, t) {
 		for (this._$AP?.(!1, !0, t); e !== this._$AB;) {
-			let t = ce(e).nextSibling;
-			ce(e).remove(), e = t;
+			let t = se(e).nextSibling;
+			se(e).remove(), e = t;
 		}
 	}
 	setConnected(e) {
 		this._$AM === void 0 && (this._$Cv = e, this._$AP?.(e));
 	}
-}, M = class {
+}, N = class {
 	get tagName() {
 		return this.element.tagName;
 	}
@@ -423,47 +423,47 @@ var Te = class {
 		return this._$AM._$AU;
 	}
 	constructor(e, t, n, r, i) {
-		this.type = 1, this._$AH = D, this._$AN = void 0, this.element = e, this.name = t, this._$AM = r, this.options = i, n.length > 2 || n[0] !== "" || n[1] !== "" ? (this._$AH = Array(n.length - 1).fill(/* @__PURE__ */ new String()), this.strings = n) : this._$AH = D;
+		this.type = 1, this._$AH = O, this._$AN = void 0, this.element = e, this.name = t, this._$AM = r, this.options = i, n.length > 2 || n[0] !== "" || n[1] !== "" ? (this._$AH = Array(n.length - 1).fill(/* @__PURE__ */ new String()), this.strings = n) : this._$AH = O;
 	}
 	_$AI(e, t = this, n, r) {
 		let i = this.strings, a = !1;
-		if (i === void 0) e = A(this, e, t, 0), a = !x(e) || e !== this._$AH && e !== E, a && (this._$AH = e);
+		if (i === void 0) e = j(this, e, t, 0), a = !S(e) || e !== this._$AH && e !== D, a && (this._$AH = e);
 		else {
 			let r = e, o, s;
-			for (e = i[0], o = 0; o < i.length - 1; o++) s = A(this, r[n + o], t, o), s === E && (s = this._$AH[o]), a ||= !x(s) || s !== this._$AH[o], s === D ? e = D : e !== D && (e += (s ?? "") + i[o + 1]), this._$AH[o] = s;
+			for (e = i[0], o = 0; o < i.length - 1; o++) s = j(this, r[n + o], t, o), s === D && (s = this._$AH[o]), a ||= !S(s) || s !== this._$AH[o], s === O ? e = O : e !== O && (e += (s ?? "") + i[o + 1]), this._$AH[o] = s;
 		}
 		a && !r && this.j(e);
 	}
 	j(e) {
-		e === D ? this.element.removeAttribute(this.name) : this.element.setAttribute(this.name, e ?? "");
+		e === O ? this.element.removeAttribute(this.name) : this.element.setAttribute(this.name, e ?? "");
 	}
-}, Ee = class extends M {
+}, Te = class extends N {
 	constructor() {
 		super(...arguments), this.type = 3;
 	}
 	j(e) {
-		this.element[this.name] = e === D ? void 0 : e;
+		this.element[this.name] = e === O ? void 0 : e;
 	}
-}, De = class extends M {
+}, Ee = class extends N {
 	constructor() {
 		super(...arguments), this.type = 4;
 	}
 	j(e) {
-		this.element.toggleAttribute(this.name, !!e && e !== D);
+		this.element.toggleAttribute(this.name, !!e && e !== O);
 	}
-}, Oe = class extends M {
+}, De = class extends N {
 	constructor(e, t, n, r, i) {
 		super(e, t, n, r, i), this.type = 5;
 	}
 	_$AI(e, t = this) {
-		if ((e = A(this, e, t, 0) ?? D) === E) return;
-		let n = this._$AH, r = e === D && n !== D || e.capture !== n.capture || e.once !== n.once || e.passive !== n.passive, i = e !== D && (n === D || r);
+		if ((e = j(this, e, t, 0) ?? O) === D) return;
+		let n = this._$AH, r = e === O && n !== O || e.capture !== n.capture || e.once !== n.once || e.passive !== n.passive, i = e !== O && (n === O || r);
 		r && this.element.removeEventListener(this.name, this, n), i && this.element.addEventListener(this.name, this, e), this._$AH = e;
 	}
 	handleEvent(e) {
 		typeof this._$AH == "function" ? this._$AH.call(this.options?.host ?? this.element, e) : this._$AH.handleEvent(e);
 	}
-}, ke = class {
+}, Oe = class {
 	constructor(e, t, n) {
 		this.element = e, this.type = 6, this._$AN = void 0, this._$AM = t, this.options = n;
 	}
@@ -471,18 +471,18 @@ var Te = class {
 		return this._$AM._$AU;
 	}
 	_$AI(e) {
-		A(this, e);
+		j(this, e);
 	}
-}, Ae = g.litHtmlPolyfillSupport;
-Ae?.(k, j), (g.litHtmlVersions ??= []).push("3.3.2");
-var je = (e, t, n) => {
+};
+(0, _.litHtmlPolyfillSupport)?.(A, M), (_.litHtmlVersions ??= []).push("3.3.2");
+var ke = (e, t, n) => {
 	let r = n?.renderBefore ?? t, i = r._$litPart$;
 	if (i === void 0) {
 		let e = n?.renderBefore ?? null;
-		r._$litPart$ = i = new j(t.insertBefore(b(), e), e, void 0, n ?? {});
+		r._$litPart$ = i = new M(t.insertBefore(x(), e), e, void 0, n ?? {});
 	}
 	return i._$AI(e), i;
-}, N = globalThis, P = class extends h {
+}, P = globalThis, F = class extends g {
 	constructor() {
 		super(...arguments), this.renderOptions = { host: this }, this._$Do = void 0;
 	}
@@ -492,7 +492,7 @@ var je = (e, t, n) => {
 	}
 	update(e) {
 		let t = this.render();
-		this.hasUpdated || (this.renderOptions.isConnected = this.isConnected), super.update(e), this._$Do = je(t, this.renderRoot, this.renderOptions);
+		this.hasUpdated || (this.renderOptions.isConnected = this.isConnected), super.update(e), this._$Do = ke(t, this.renderRoot, this.renderOptions);
 	}
 	connectedCallback() {
 		super.connectedCallback(), this._$Do?.setConnected(!0);
@@ -501,20 +501,18 @@ var je = (e, t, n) => {
 		super.disconnectedCallback(), this._$Do?.setConnected(!1);
 	}
 	render() {
-		return E;
+		return D;
 	}
 };
-P._$litElement$ = !0, P.finalized = !0, N.litElementHydrateSupport?.({ LitElement: P });
-var Me = N.litElementPolyfillSupport;
-Me?.({ LitElement: P }), (N.litElementVersions ??= []).push("4.2.2");
-// node_modules/@lit/reactive-element/decorators/property.js
-var Ne = {
+F._$litElement$ = !0, F.finalized = !0, P.litElementHydrateSupport?.({ LitElement: F }), (0, P.litElementPolyfillSupport)?.({ LitElement: F }), (P.litElementVersions ??= []).push("4.2.2");
+// ../../../../Projects/ha-github-card/node_modules/@lit/reactive-element/decorators/property.js
+var Ae = {
 	attribute: !0,
 	type: String,
 	converter: m,
 	reflect: !1,
-	hasChanged: oe
-}, Pe = (e = Ne, t, n) => {
+	hasChanged: h
+}, je = (e = Ae, t, n) => {
 	let { kind: r, metadata: i } = n, a = globalThis.litPropertyMetadata.get(i);
 	if (a === void 0 && globalThis.litPropertyMetadata.set(i, a = /* @__PURE__ */ new Map()), r === "setter" && ((e = Object.create(e)).wrapped = !0), a.set(n.name, e), r === "accessor") {
 		let { name: r } = n;
@@ -537,22 +535,22 @@ var Ne = {
 	}
 	throw Error("Unsupported decorator location: " + r);
 };
-function F(e) {
-	return (t, n) => typeof n == "object" ? Pe(e, t, n) : ((e, t, n) => {
+function I(e) {
+	return (t, n) => typeof n == "object" ? je(e, t, n) : ((e, t, n) => {
 		let r = t.hasOwnProperty(n);
 		return t.constructor.createProperty(n, e), r ? Object.getOwnPropertyDescriptor(t, n) : void 0;
 	})(e, t, n);
 }
-// node_modules/@lit/reactive-element/decorators/state.js
-function I(e) {
-	return F({
+// ../../../../Projects/ha-github-card/node_modules/@lit/reactive-element/decorators/state.js
+function L(e) {
+	return I({
 		...e,
 		state: !0,
 		attribute: !1
 	});
 }
 // src/utils/activity.ts
-var L = {
+var R = {
 	commits: {
 		label: "Commits",
 		icon: "mdi:source-commit",
@@ -585,26 +583,26 @@ var L = {
 		identityAttribute: "number",
 		identityMode: "increasing"
 	}
-}, R = Object.keys(L), Fe = [
+}, z = Object.keys(R), Me = [
 	"commits",
 	"pull_requests",
 	"issues"
-], z = { "7d": {
+], B = { "7d": {
 	label: "Last 7 days",
 	days: 7
-} }, Ie = Object.keys(z), B = {
+} }, Ne = Object.keys(B), V = {
 	line: { label: "Line" },
 	bar: { label: "Stacked bars" }
-}, Le = Object.keys(B), Re = "line";
-function ze(e) {
-	let t = e.activity_range && e.activity_range in z ? e.activity_range : "7d", n = R.filter((t) => e.activity_metrics?.includes(t)), r = e.activity_chart_type && e.activity_chart_type in B ? e.activity_chart_type : Re;
+}, Pe = Object.keys(V), Fe = "line";
+function Ie(e) {
+	let t = e.activity_range && e.activity_range in B ? e.activity_range : "7d", n = z.filter((t) => e.activity_metrics?.includes(t)), r = e.activity_chart_type && e.activity_chart_type in V ? e.activity_chart_type : Fe;
 	return {
 		range: t,
-		metrics: n.length > 0 ? n : [...Fe],
+		metrics: n.length > 0 ? n : [...Me],
 		chartType: r
 	};
 }
-function Be({ entityId: e, translationKey: t, uniqueId: n }) {
+function Le({ entityId: e, translationKey: t, uniqueId: n }) {
 	let r = [
 		(e) => t === e,
 		(e) => {
@@ -613,29 +611,29 @@ function Be({ entityId: e, translationKey: t, uniqueId: n }) {
 		},
 		(t) => e.toLowerCase().endsWith(`_${t}`)
 	];
-	for (let e of r) for (let t of R) if (e(L[t].translationKey)) return t;
+	for (let e of r) for (let t of z) if (e(R[t].translationKey)) return t;
 	return null;
 }
-function Ve(e) {
+function Re(e) {
 	return new Date(e.getFullYear(), e.getMonth(), e.getDate());
 }
-function He(e, t) {
+function ze(e, t) {
 	return new Date(e.getFullYear(), e.getMonth(), e.getDate() + t);
 }
-function V(e) {
+function H(e) {
 	let t = String(e.getMonth() + 1).padStart(2, "0"), n = String(e.getDate()).padStart(2, "0");
 	return `${e.getFullYear()}-${t}-${n}`;
 }
-function Ue(e, t) {
-	let { days: n } = z[e], r = Ve(t);
-	return Array.from({ length: n }, (e, t) => He(r, t - (n - 1)));
+function Be(e, t) {
+	let { days: n } = B[e], r = Re(t);
+	return Array.from({ length: n }, (e, t) => ze(r, t - (n - 1)));
 }
-var We = /* @__PURE__ */ new Set(["unavailable", ""]), Ge = "unknown";
-function Ke(e, t, n = -Infinity) {
-	let r = [...e].sort((e, t) => e.lu - t.lu), i = /* @__PURE__ */ new Set(), a = -Infinity, o = !1, s = [];
+var Ve = /* @__PURE__ */ new Set(["unavailable", ""]), He = "unknown";
+function Ue(e, t, n = -1e400) {
+	let r = [...e].sort((e, t) => e.lu - t.lu), i = /* @__PURE__ */ new Set(), a = -1e400, o = !1, s = [];
 	for (let e of r) {
-		if (We.has(e.s)) continue;
-		if (e.s === Ge) {
+		if (Ve.has(e.s)) continue;
+		if (e.s === He) {
 			o = !0;
 			continue;
 		}
@@ -644,7 +642,7 @@ function Ke(e, t, n = -Infinity) {
 	}
 	return s;
 }
-var qe = 100, Je = class {
+var We = 100, Ge = class {
 	constructor() {
 		this._entries = /* @__PURE__ */ new Map();
 	}
@@ -660,13 +658,13 @@ var qe = 100, Je = class {
 				s: t.state,
 				a: t.attributes,
 				lu: i
-			}), a.length > qe && a.shift(), this._entries.set(r, a), n = !0);
+			}), a.length > We && a.shift(), this._entries.set(r, a), n = !0);
 		}
 		return n;
 	}
 	prune(e) {
 		for (let [t, n] of this._entries) {
-			let r = H(e[t] ?? []), i = n.filter((e, t) => e.lu > r || t === n.length - 1);
+			let r = U(e[t] ?? []), i = n.filter((e, t) => e.lu > r || t === n.length - 1);
 			this._entries.set(t, i);
 		}
 	}
@@ -674,54 +672,54 @@ var qe = 100, Je = class {
 		return Object.fromEntries(this._entries);
 	}
 };
-function H(e) {
-	return e.reduce((e, t) => Math.max(e, t.lu), -Infinity);
+function U(e) {
+	return e.reduce((e, t) => Math.max(e, t.lu), -1e400);
 }
-function Ye(e, t, n) {
+function Ke(e, t, n) {
 	return n.some((n) => {
 		let r = Date.parse(t[n]?.last_updated ?? "") / 1e3;
-		return Number.isFinite(r) && r > H(e[n] ?? []);
+		return Number.isFinite(r) && r > U(e[n] ?? []);
 	});
 }
-function Xe(e, t) {
+function qe(e, t) {
 	let n = { ...e };
 	for (let [e, r] of Object.entries(t)) {
-		let t = n[e] ?? [], i = H(t), a = r.filter((e) => e.lu > i);
+		let t = n[e] ?? [], i = U(t), a = r.filter((e) => e.lu > i);
 		a.length > 0 && (n[e] = [...t, ...a]);
 	}
 	return n;
 }
-function Ze(e, t, n, r, i) {
-	let a = Ve(i).getTime(), o = Ue(r, i).map((e) => ({
+function Je(e, t, n, r, i) {
+	let a = Re(i).getTime(), o = Be(r, i).map((e) => ({
 		date: e,
-		counts: Object.fromEntries(R.map((e) => [e, 0])),
+		counts: Object.fromEntries(z.map((e) => [e, 0])),
 		total: 0,
 		inProgress: e.getTime() >= a
-	})), s = new Map(o.map((e, t) => [V(e.date), t]));
+	})), s = new Map(o.map((e, t) => [H(e.date), t]));
 	for (let r of n) {
 		let n = t[r];
 		if (!n) continue;
-		let i = Ke(e[n] ?? [], L[r], o[0].date.getTime());
+		let i = Ue(e[n] ?? [], R[r], o[0].date.getTime());
 		for (let e of i) {
-			let t = s.get(V(new Date(e)));
+			let t = s.get(H(new Date(e)));
 			t !== void 0 && (o[t].counts[r] += 1, o[t].total += 1);
 		}
 	}
 	return o;
 }
-var U = /* @__PURE__ */ new Map();
-function Qe(e, t, n, r) {
+var W = /* @__PURE__ */ new Map();
+function Ye(e, t, n, r) {
 	let i = [...t].sort().map((t) => `${t}@${e.states[t]?.last_updated ?? ""}`);
 	return [
 		n,
-		V(r),
+		H(r),
 		...i
 	].join("|");
 }
-function $e(e, t, n, r) {
-	let i = Qe(e, t, n, r), a = U.get(i);
+function Xe(e, t, n, r) {
+	let i = Ye(e, t, n, r), a = W.get(i);
 	if (a) return a;
-	let [o] = Ue(n, r), s = new Date(o);
+	let [o] = Be(n, r), s = new Date(o);
 	s.setDate(s.getDate() - 1);
 	let c = e.callWS({
 		type: "history/history_during_period",
@@ -732,19 +730,19 @@ function $e(e, t, n, r) {
 		minimal_response: !1,
 		no_attributes: !1
 	}).finally(() => {
-		U.delete(i);
+		W.delete(i);
 	});
-	return U.set(i, c), c;
+	return W.set(i, c), c;
 }
 // src/utils/github.ts
-function et(e) {
+function G(e) {
 	if (e.entities) {
 		let t = Object.values(e.entities).filter((e) => e.platform === "github").map((e) => e.entity_id).filter((t) => t in e.states);
 		if (t.length > 0) return t;
 	}
 	return Object.keys(e.states).filter((e) => e.startsWith("github."));
 }
-var tt = {
+var Ze = {
 	stargazers_count: "stars",
 	subscribers_count: "watchers",
 	forks_count: "forks",
@@ -762,7 +760,7 @@ var tt = {
 	pull_requests: "pull_requests",
 	open_pull_requests: "pull_requests",
 	stars: "stars"
-}, nt = {
+}, Qe = {
 	forks: "forks_count",
 	watchers: "watchers_count",
 	issues: "open_issues_count",
@@ -771,7 +769,7 @@ var tt = {
 	open_pull_requests: "open_pull_requests_count",
 	stars: "stargazers_count",
 	stargazers: "stargazers_count"
-}, rt = [
+}, $e = [
 	"stargazers_count",
 	"forks_count",
 	"watchers_count",
@@ -786,12 +784,12 @@ var tt = {
 	"latest_pull_request",
 	"latest_discussion"
 ];
-function it(e) {
+function et(e) {
 	let t = e.toLowerCase();
-	for (let n of rt) if (t.endsWith(`_${n}`)) return e.slice(0, e.length - n.length - 1) + "_";
+	for (let n of $e) if (t.endsWith(`_${n}`)) return e.slice(0, e.length - n.length - 1) + "_";
 	return null;
 }
-var W = {
+var K = {
 	stargazers_count: "stargazers_count",
 	subscribers_count: "watchers_count",
 	forks_count: "forks_count",
@@ -801,26 +799,26 @@ var W = {
 	open_pull_requests_count: "open_pull_requests_count",
 	watchers_count: "watchers_count"
 };
-function at(e, t) {
+function tt(e, t) {
 	if (e.entities) {
 		let n = e.entities[t];
 		if (n?.translation_key) return n.translation_key;
 		let r = (n?.unique_id ?? "").toLowerCase();
-		for (let e of Object.keys(W)) if (r.endsWith(`_${e}`) || r === e) return e;
+		for (let e of Object.keys(K)) if (r.endsWith(`_${e}`) || r === e) return e;
 	}
 	let n = t.toLowerCase();
-	for (let e of Object.keys(W)) if (n.endsWith(`_${e}`)) return e;
-	for (let [e, t] of Object.entries(nt)) if (n.endsWith(`_${e}`)) return t;
+	for (let e of Object.keys(K)) if (n.endsWith(`_${e}`)) return e;
+	for (let [e, t] of Object.entries(Qe)) if (n.endsWith(`_${e}`)) return t;
 	return null;
 }
-function ot(e, t) {
+function nt(e, t) {
 	if (!e.states[t]) {
 		if (console.warn(`[ha-github-card] resolveGithubDevice — entity '${t}' not found in hass.states`), t.includes("/")) {
 			let [n, r] = t.split("/", 2), i = (e) => e.toLowerCase().replace(/[^a-z0-9]/g, "_"), a = i(n), o = i(r), s = Object.keys(e.states).filter((e) => {
 				let t = e.toLowerCase();
 				return t.includes(a) && t.includes(o);
 			});
-			if (s.length > 0) return console.info(`[ha-github-card] resolveGithubDevice — remapped '${t}' → '${s[0]}'`), ot(e, s[0]);
+			if (s.length > 0) return console.info(`[ha-github-card] resolveGithubDevice — remapped '${t}' → '${s[0]}'`), nt(e, s[0]);
 		}
 		return null;
 	}
@@ -834,7 +832,7 @@ function ot(e, t) {
 		activity_sources: {}
 	};
 	let r = e.entities?.[t]?.device_id ?? null, i = r && e.entities ? Object.values(e.entities).filter((e) => e.device_id === r).map((e) => e.entity_id).filter((t) => t in e.states) : (() => {
-		let n = it(t);
+		let n = et(t);
 		if (n) {
 			let t = Object.keys(e.states).filter((e) => e.toLowerCase().startsWith(n.toLowerCase()));
 			if (t.length > 1) return t;
@@ -844,17 +842,17 @@ function ot(e, t) {
 	for (let t of i) {
 		let n = e.states[t];
 		if (!n) continue;
-		let r = n.attributes, i = e.entities?.[t], c = Be({
+		let r = n.attributes, i = e.entities?.[t], c = Le({
 			entityId: t,
 			translationKey: i?.translation_key,
 			uniqueId: i?.unique_id
 		});
 		c && (s[c] = t);
-		let l = at(e, t);
-		if (l && l in W) {
-			let e = W[l], t = parseFloat(n.state), i = isNaN(t) ? void 0 : t;
+		let l = tt(e, t);
+		if (l && l in K) {
+			let e = K[l], t = parseFloat(n.state), i = isNaN(t) ? void 0 : t;
 			i !== void 0 && (a[e] = i);
-			let s = tt[l];
+			let s = Ze[l];
 			s && r.icon && (o[s] = r.icon);
 		}
 		if ((t.toLowerCase().includes("commit") || l === "latest_commit") && (r.sha && (a.latest_commit_sha = r.sha), r.url && (a.latest_commit_url = r.url), r.authored_at && (a.latest_commit_authored_at = r.authored_at), r.message && (a.latest_commit_message = r.message), !a.latest_commit_sha && n.state && n.state !== "unavailable" && (a.latest_commit_sha = n.state), r.icon && (o.last_commit = r.icon)), (t.toLowerCase().includes("release") || t.toLowerCase().includes("_tag") || l === "latest_tag") && (r.tag && (a.latest_release_tag = r.tag), !a.latest_release_tag && n.state && n.state !== "unavailable" && n.state !== "unknown" && (a.latest_release_tag = n.state)), r.html_url) {
@@ -884,7 +882,7 @@ function ot(e, t) {
 		activity_sources: s
 	};
 }
-function st(e) {
+function rt(e) {
 	if (!e) return "—";
 	try {
 		return new Date(e).toLocaleDateString(void 0, {
@@ -896,21 +894,21 @@ function st(e) {
 		return e;
 	}
 }
-function G(e) {
+function q(e) {
 	return e == null ? "—" : e >= 1e6 ? `${(e / 1e6).toFixed(1)}M` : e >= 1e3 ? `${(e / 1e3).toFixed(1)}k` : String(e);
 }
 // src/components/card-header.ts
-function ct(e) {
-	return e.show_header === !1 || !e.title ? D : w`
+function it(e) {
+	return e.show_header === !1 || !e.title ? O : T`
     <div class="card-header">
-      ${e.show_header_icon === !1 ? D : w`<div class="header-icon">
+      ${e.show_header_icon === !1 ? O : T`<div class="header-icon">
               <ha-icon class="icon-header" .icon="${"mdi:github"}"></ha-icon>
             </div>`}
       <span class="header-title">${e.title}</span>
     </div>
   `;
 }
-var lt = o`
+var at = o`
   .card-header {
     display: flex;
     align-items: center;
@@ -941,23 +939,23 @@ var lt = o`
     color: var(--gh-text, var(--primary-text-color, #24292e));
   }
 `;
-// \0@oxc-project+runtime@0.156.0/helpers/esm/decorateMetadata.js
-function K(e, t) {
+// \0@oxc-project+runtime@0.160.0/helpers/esm/decorateMetadata.js
+function J(e, t) {
 	if (typeof Reflect == "object" && typeof Reflect.metadata == "function") return Reflect.metadata(e, t);
 }
-// \0@oxc-project+runtime@0.156.0/helpers/esm/decorate.js
-function q(e, t, n, r) {
+// \0@oxc-project+runtime@0.160.0/helpers/esm/decorate.js
+function Y(e, t, n, r) {
 	var i = arguments.length, a = i < 3 ? t : r === null ? r = Object.getOwnPropertyDescriptor(t, n) : r, o;
 	if (typeof Reflect == "object" && typeof Reflect.decorate == "function") a = Reflect.decorate(e, t, n, r);
 	else for (var s = e.length - 1; s >= 0; s--) (o = e[s]) && (a = (i < 3 ? o(a) : i > 3 ? o(t, n, a) : o(t, n)) || a);
 	return i > 3 && a && Object.defineProperty(t, n, a), a;
 }
 // src/github-card.ts
-var J = [[
+var X = [[
 	"watchers",
 	"stars",
 	"last_commit"
-], ["pull_requests", "issues"]], ut = {
+], ["pull_requests", "issues"]], ot = {
 	stars: "mdi:star",
 	forks: "mdi:source-fork",
 	watchers: "mdi:eye",
@@ -965,7 +963,7 @@ var J = [[
 	pull_requests: "mdi:source-pull",
 	last_commit: "mdi:source-commit",
 	last_release: "mdi:tag"
-}, Y = class e extends P {
+}, st = class e extends F {
 	get hass() {
 		return this._hass;
 	}
@@ -994,11 +992,11 @@ var J = [[
 	setConfig(t) {
 		if (!t.entities || !Array.isArray(t.entities)) throw Error("ha-github-card: \"entities\" must be an array");
 		let n = t.entities.filter((e) => typeof e == "string" && e.trim() !== ""), r = t.rows;
-		!r?.length && (t.row2_slots || t.row3_slots) && (r = [t.row2_slots ?? J[0], t.row3_slots ?? J[1]]), this._config = {
+		!r?.length && (t.row2_slots || t.row3_slots) && (r = [t.row2_slots ?? X[0], t.row3_slots ?? X[1]]), this._config = {
 			...e.getStubConfig(),
 			...t,
 			entities: n,
-			rows: r ?? J
+			rows: r ?? X
 		};
 	}
 	getCardSize() {
@@ -1006,35 +1004,35 @@ var J = [[
 		return (this._config?.entities?.length ?? 1) * e + 1;
 	}
 	render() {
-		if (!this._config || !this.hass) return D;
-		let e = (this._config.entities ?? []).map((e) => ot(this.hass, e)).filter((e) => e !== null);
-		return w`
+		if (!this._config || !this.hass) return O;
+		let e = (this._config.entities ?? []).map((e) => nt(this.hass, e)).filter((e) => e !== null);
+		return T`
       <ha-card>
-        ${ct(this._config)}
+        ${it(this._config)}
         <div class="card-content ${this._config.compact ? "compact" : ""}">
-          ${e.length === 0 ? w`<div class="empty">No GitHub entities configured.</div>` : e.map((e) => this._renderEntity(e))}
+          ${e.length === 0 ? T`<div class="empty">No GitHub entities configured.</div>` : e.map((e) => this._renderEntity(e))}
         </div>
       </ha-card>
     `;
 	}
 	_getRows() {
-		return this._config.rows?.length ? this._config.rows : [this._config.row2_slots ?? J[0], this._config.row3_slots ?? J[1]];
+		return this._config.rows?.length ? this._config.rows : [this._config.row2_slots ?? X[0], this._config.row3_slots ?? X[1]];
 	}
 	_renderEntity(e) {
 		let t = e.attributes, n = this._getRows();
-		return w`
+		return T`
       <div class="entity-card">
         <!-- Row 1: name (fixed left) + version (fixed right) -->
         <div class="entity-header">
           <div class="header-name">
-            ${this._config.show_avatar && t.owner_avatar ? w`<img
+            ${this._config.show_avatar && t.owner_avatar ? T`<img
                     class="avatar"
                     src="${t.owner_avatar}"
                     alt="${t.owner_login ?? ""}"
                     @error="${(e) => {
 			e.target.style.display = "none";
 		}}"
-                  />` : D}
+                  />` : O}
             <a
               class="repo-name"
               href="${t.html_url ?? "#"}"
@@ -1044,38 +1042,38 @@ var J = [[
             >
           </div>
           <div class="header-version">
-            ${t.latest_release_tag ? w`<a
+            ${t.latest_release_tag ? T`<a
                     class="version-link"
                     href="${t.latest_release_url ?? "#"}"
                     target="_blank"
                     rel="noopener noreferrer"
                     >${t.latest_release_tag}</a
-                  >` : w`<span class="version-none">no release</span>`}
+                  >` : T`<span class="version-none">no release</span>`}
           </div>
         </div>
 
         <!-- Configurable rows -->
-        ${n.map((t) => t.length > 0 ? w`
+        ${n.map((t) => t.length > 0 ? T`
                 <div
                   class="entity-row"
                   style="grid-template-columns: repeat(${t.length}, 1fr)"
                 >
                   ${t.map((t) => {
 			let n = this._matchSlotRule(t, e), r = n?.type === "background" ? `background-color: ${n.color}; border-radius: 4px; padding: 0 4px;` : "", i = n && n.type !== "background" ? n.color : "";
-			return w`
+			return T`
                       <div class="slot-cell" style="${r}">
                         ${this._renderSlot(t, e, i)}
                       </div>
                     `;
 		})}
                 </div>
-              ` : D)}
-        ${this._config.show_activity ? w`<ha-github-activity-chart
+              ` : O)}
+        ${this._config.show_activity ? T`<ha-github-activity-chart
                 class="entity-activity"
                 .hass="${this.hass}"
                 .sources="${e.activity_sources}"
                 .options="${this._config}"
-              ></ha-github-activity-chart>` : D}
+              ></ha-github-activity-chart>` : O}
       </div>
     `;
 	}
@@ -1098,47 +1096,47 @@ var J = [[
 	}
 	_slotIcon(e, t) {
 		let n = this._config.icons?.[e], r = t.slot_icons[e];
-		return w`<ha-icon class="icon-sm" .icon="${n ?? r ?? ut[e] ?? "mdi:help-circle-outline"}"></ha-icon>`;
+		return T`<ha-icon class="icon-sm" .icon="${n ?? r ?? ot[e] ?? "mdi:help-circle-outline"}"></ha-icon>`;
 	}
 	_renderSlot(e, t, n = "") {
 		let r = t.attributes, i = n ? `color: ${n};` : "";
 		switch (e) {
-			case "stars": return w`
+			case "stars": return T`
           ${this._slotIcon(e, t)}
           <span class="slot-value" style="${i}"
-            >${G(r.stargazers_count)}</span
+            >${q(r.stargazers_count)}</span
           >
           <span class="slot-label" style="${i}">Stars</span>
         `;
-			case "forks": return w`
+			case "forks": return T`
           ${this._slotIcon(e, t)}
           <span class="slot-value" style="${i}"
-            >${G(r.forks_count)}</span
+            >${q(r.forks_count)}</span
           >
           <span class="slot-label" style="${i}">Forks</span>
         `;
-			case "watchers": return w`
+			case "watchers": return T`
           ${this._slotIcon(e, t)}
           <span class="slot-value" style="${i}"
-            >${G(r.watchers_count)}</span
+            >${q(r.watchers_count)}</span
           >
           <span class="slot-label" style="${i}">Watchers</span>
         `;
-			case "issues": return w`
+			case "issues": return T`
           ${this._slotIcon(e, t)}
           <span class="slot-value" style="${i}"
-            >${G(r.open_issues_count)}</span
+            >${q(r.open_issues_count)}</span
           >
           <span class="slot-label" style="${i}">Issues</span>
         `;
-			case "pull_requests": return w`
+			case "pull_requests": return T`
           ${this._slotIcon(e, t)}
           <span class="slot-value" style="${i}"
-            >${G(r.open_pull_requests_count)}</span
+            >${q(r.open_pull_requests_count)}</span
           >
           <span class="slot-label" style="${i}">Pull Requests</span>
         `;
-			case "last_commit": return r.latest_commit_sha ? w`
+			case "last_commit": return r.latest_commit_sha ? T`
               ${this._slotIcon(e, t)}
               <a
                 class="slot-mono-link"
@@ -1149,26 +1147,26 @@ var J = [[
                 >${r.latest_commit_sha.slice(0, 7)}</a
               >
               <span class="slot-label"
-                >${st(r.latest_commit_authored_at)}</span
+                >${rt(r.latest_commit_authored_at)}</span
               >
-            ` : w`${this._slotIcon(e, t)}<span class="slot-value"
+            ` : T`${this._slotIcon(e, t)}<span class="slot-value"
                 >—</span
               >`;
-			case "last_release": return w`
+			case "last_release": return T`
           ${this._slotIcon(e, t)}
-          ${r.latest_release_tag ? w`<a
+          ${r.latest_release_tag ? T`<a
                   class="slot-link"
                   href="${r.latest_release_url ?? "#"}"
                   target="_blank"
                   rel="noopener noreferrer"
                   >${r.latest_release_tag}</a
-                >` : w`<span class="slot-value">—</span>`}
+                >` : T`<span class="slot-value">—</span>`}
         `;
-			default: return w``;
+			default: return T``;
 		}
 	}
 	static {
-		this.styles = [lt, o`
+		this.styles = [at, o`
       :host {
         --gh-accent: var(--primary-color, #0366d6);
         --gh-text: var(--primary-text-color, #24292e);
@@ -1376,9 +1374,9 @@ var J = [[
     `];
 	}
 };
-q([I(), K("design:type", Object)], Y.prototype, "_config", void 0);
+Y([L(), J("design:type", Object)], st.prototype, "_config", void 0);
 // src/editor/editor-styles.ts
-var dt = o`
+var ct = o`
   :host {
     display: flex;
     flex-direction: column;
@@ -1459,21 +1457,21 @@ var dt = o`
   }
 `;
 // src/editor/activity-options-editor.ts
-function ft(e, t) {
-	let { range: n, metrics: r, chartType: i } = ze(e), a = (e, n) => {
-		let i = n ? [...r, e] : r.filter((t) => t !== e), a = R.filter((e) => i.includes(e));
+function lt(e, t) {
+	let { range: n, metrics: r, chartType: i } = Ie(e), a = (e, n) => {
+		let i = n ? [...r, e] : r.filter((t) => t !== e), a = z.filter((e) => i.includes(e));
 		a.length > 0 && t({ activity_metrics: a });
 	};
-	return w`
+	return T`
     <div class="field-group">
       <label class="field-label" for="activity-range">Time Range</label>
       <select
         id="activity-range"
         @change="${(e) => t({ activity_range: e.target.value })}"
       >
-        ${Ie.map((e) => w`
+        ${Ne.map((e) => T`
             <option value="${e}" ?selected="${e === n}">
-              ${z[e].label}
+              ${B[e].label}
             </option>
           `)}
       </select>
@@ -1484,9 +1482,9 @@ function ft(e, t) {
         id="activity-chart-type"
         @change="${(e) => t({ activity_chart_type: e.target.value })}"
       >
-        ${Le.map((e) => w`
+        ${Pe.map((e) => T`
             <option value="${e}" ?selected="${e === i}">
-              ${B[e].label}
+              ${V[e].label}
             </option>
           `)}
       </select>
@@ -1494,7 +1492,7 @@ function ft(e, t) {
     <div class="field-group">
       <span class="field-label">Metrics</span>
       <div class="activity-metrics">
-        ${R.map((e) => w`
+        ${z.map((e) => T`
             <label class="toggle-row">
               <input
                 type="checkbox"
@@ -1504,9 +1502,9 @@ function ft(e, t) {
               />
               <span
                 class="activity-metric-dot"
-                style="background:${L[e].color}"
+                style="background:${R[e].color}"
               ></span>
-              ${L[e].label}
+              ${R[e].label}
             </label>
           `)}
       </div>
@@ -1518,7 +1516,7 @@ function ft(e, t) {
     </p>
   `;
 }
-var pt = o`
+var ut = o`
   .activity-metrics {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -1530,7 +1528,7 @@ var pt = o`
     border-radius: 2px;
     flex-shrink: 0;
   }
-`, mt = [
+`, dt = [
 	["watchers", "👁  Watchers"],
 	["stars", "⭐ Stars"],
 	["forks", "🍴 Forks"],
@@ -1539,7 +1537,7 @@ var pt = o`
 	["last_commit", "🔗 Last Commit"],
 	["last_release", "🏷  Latest Release"],
 	["none", "— None —"]
-], X = class extends P {
+], Z = class extends F {
 	constructor(...e) {
 		super(...e), this._config = void 0, this._pickerValue = "";
 	}
@@ -1661,9 +1659,9 @@ var pt = o`
 		}));
 	}
 	render() {
-		if (!this._config) return D;
-		let e = this._config, t = e.entities ?? [], n = this._getRows(), r = this.hass ? et(this.hass) : [];
-		return w`
+		if (!this._config) return O;
+		let e = this._config, t = e.entities ?? [], n = this._getRows(), r = this.hass ? G(this.hass) : [];
+		return T`
       <div class="field-group">
         <label class="field-label" for="card-title">Card Title</label>
         <input
@@ -1678,7 +1676,7 @@ var pt = o`
 
       <div class="section-label">GitHub Entities</div>
 
-      ${t.length > 0 ? w`
+      ${t.length > 0 ? T`
               <div class="entity-list">
                 ${t.map((e) => {
 			let t = !!(this.hass && this.hass.states[e]), n = !!(this.hass && this.hass.entities?.[e]), r = !t && !n && e.includes("/") && !!this.hass && (() => {
@@ -1688,10 +1686,10 @@ var pt = o`
 					return t.includes(i) && t.includes(a);
 				});
 			})(), i = t || n || r;
-			return w`
+			return T`
                     <div class="entity-row ${i ? "" : "entity-warn"}">
                       <span class="entity-id">${e}</span>
-                      ${i ? D : w`<span
+                      ${i ? O : T`<span
                               class="warn-icon"
                               title="Entity not found in HA — check ID"
                               >⚠</span
@@ -1707,10 +1705,10 @@ var pt = o`
                   `;
 		})}
               </div>
-            ` : w`<p class="hint">No entities added yet.</p>`}
+            ` : T`<p class="hint">No entities added yet.</p>`}
 
       <datalist id="github-entity-list">
-        ${r.map((e) => w`<option value="${e}"></option>`)}
+        ${r.map((e) => T`<option value="${e}"></option>`)}
       </datalist>
       <div class="add-entity-row">
         <input
@@ -1727,14 +1725,14 @@ var pt = o`
         <button class="add-btn" @click="${this._addCurrentEntity}">Add</button>
       </div>
       <p class="hint">
-        ${r.length > 0 ? w`${r.length} GitHub entities available — pick
-              from list or type any entity ID.` : w`No GitHub entities auto-detected. Type the entity ID manually
+        ${r.length > 0 ? T`${r.length} GitHub entities available — pick
+              from list or type any entity ID.` : T`No GitHub entities auto-detected. Type the entity ID manually
                 (e.g. <em>sensor.owner_repo_watchers_count</em>).`}
       </p>
 
       <div class="section-label">Rows — ${n.length} / 5</div>
 
-      ${n.map((e, t) => w`
+      ${n.map((e, t) => T`
           <div class="row-block">
             <div class="row-block-header">
               <span class="row-block-title">Row ${t + 1}</span>
@@ -1744,7 +1742,7 @@ var pt = o`
 			1,
 			2,
 			3
-		].map((n) => w`
+		].map((n) => T`
                     <button
                       class="col-count-btn ${e.length === n ? "active" : ""}"
                       @click="${() => this._setRowColCount(t, n)}"
@@ -1767,11 +1765,11 @@ var pt = o`
             </div>
           </div>
         `)}
-      ${n.length < 5 ? w`
+      ${n.length < 5 ? T`
               <button class="add-row-btn" @click="${() => this._addRow()}">
                 + Add Row
               </button>
-            ` : D}
+            ` : O}
 
       <div class="section-label">Conditional Colors</div>
       ${[
@@ -1780,7 +1778,7 @@ var pt = o`
 			["watchers", "Watchers"],
 			["issues", "Issues"],
 			["pull_requests", "Pull Requests"]
-		].map(([t, n]) => w`
+		].map(([t, n]) => T`
           <div class="color-slot-block">
             <div class="color-slot-header">
               <span class="color-slot-label">${n}</span>
@@ -1791,7 +1789,7 @@ var pt = o`
                 + Rule
               </button>
             </div>
-            ${(e.slot_colors?.[t] ?? []).map((e, n) => w`
+            ${(e.slot_colors?.[t] ?? []).map((e, n) => T`
                 <div class="color-rule-row">
                   <select
                     class="color-type-select"
@@ -1820,7 +1818,7 @@ var pt = o`
 			"<",
 			"<=",
 			"=="
-		].map((t) => w`
+		].map((t) => T`
                         <option value="${t}" ?selected="${e.op === t}">
                           ${t}
                         </option>
@@ -1897,32 +1895,32 @@ var pt = o`
         />
         Show activity chart below each repository
       </label>
-      ${e.show_activity ? ft(e, (e) => this._fireConfigChanged({
+      ${e.show_activity ? lt(e, (e) => this._fireConfigChanged({
 			...this._config,
 			...e
-		})) : D}
+		})) : O}
     `;
 	}
 	_renderSlotSelect(e, t, n, r) {
 		let i = this._config.icons?.[n] ?? "";
-		return w`
+		return T`
       <div class="slot-select-wrap">
         <span class="slot-col-label">${r}</span>
         <select
           @change="${(n) => this._setRowSlot(e, t, n.target.value)}"
         >
-          ${mt.map(([e, t]) => w`
+          ${dt.map(([e, t]) => T`
               <option value="${e}" ?selected="${e === n}">
                 ${t}
               </option>
             `)}
         </select>
-        ${n === "none" ? D : w`
+        ${n === "none" ? O : T`
                 <div class="icon-override-row">
-                  ${i ? w`<ha-icon
+                  ${i ? T`<ha-icon
                           class="icon-preview"
                           .icon="${i}"
-                        ></ha-icon>` : w`<span class="icon-preview-placeholder"
+                        ></ha-icon>` : T`<span class="icon-preview-placeholder"
                           >&#xFFFD;</span
                         >`}
                   <input
@@ -1940,8 +1938,8 @@ var pt = o`
 	}
 	static {
 		this.styles = [
-			dt,
-			pt,
+			ct,
+			ut,
 			o`
       .entity-list {
         display: flex;
@@ -2241,9 +2239,9 @@ var pt = o`
 		];
 	}
 };
-q([F({ attribute: !1 }), K("design:type", Object)], X.prototype, "hass", void 0), q([I(), K("design:type", Object)], X.prototype, "_config", void 0), q([I(), K("design:type", Object)], X.prototype, "_pickerValue", void 0);
+Y([I({ attribute: !1 }), J("design:type", Object)], Z.prototype, "hass", void 0), Y([L(), J("design:type", Object)], Z.prototype, "_config", void 0), Y([L(), J("design:type", Object)], Z.prototype, "_pickerValue", void 0);
 // src/github-activity-card.ts
-var Z = class extends P {
+var ft = class extends F {
 	get hass() {
 		return this._hass;
 	}
@@ -2256,11 +2254,11 @@ var Z = class extends P {
 	static getStubConfig(e) {
 		return {
 			type: "custom:ha-github-activity-card",
-			entity: e ? et(e)[0] ?? "" : "",
+			entity: e ? G(e)[0] ?? "" : "",
 			show_header: !0,
 			show_header_icon: !0,
 			activity_range: "7d",
-			activity_metrics: [...Fe]
+			activity_metrics: [...Me]
 		};
 	}
 	setConfig(e) {
@@ -2274,20 +2272,20 @@ var Z = class extends P {
 		return 3;
 	}
 	render() {
-		if (!this._config || !this.hass) return D;
-		let e = this._config.entity ? ot(this.hass, this._config.entity) : null, t = this._config.title || e?.attributes.full_name || e?.friendly_name || "GitHub Activity";
-		return w`
+		if (!this._config || !this.hass) return O;
+		let e = this._config.entity ? nt(this.hass, this._config.entity) : null, t = this._config.title || e?.attributes.full_name || e?.friendly_name || "GitHub Activity";
+		return T`
       <ha-card>
-        ${ct({
+        ${it({
 			...this._config,
 			title: t
 		})}
         <div class="card-content">
-          ${e ? w`<ha-github-activity-chart
+          ${e ? T`<ha-github-activity-chart
                   .hass="${this.hass}"
                   .sources="${e.activity_sources}"
                   .options="${this._config}"
-                ></ha-github-activity-chart>` : w`<div class="empty">
+                ></ha-github-activity-chart>` : T`<div class="empty">
                   ${this._config.entity ? `Entity "${this._config.entity}" not found.` : "No GitHub entity configured."}
                 </div>`}
         </div>
@@ -2295,7 +2293,7 @@ var Z = class extends P {
     `;
 	}
 	static {
-		this.styles = [lt, o`
+		this.styles = [at, o`
       ha-card {
         overflow: hidden;
         border-radius: var(--ha-card-border-radius, 12px);
@@ -2314,9 +2312,9 @@ var Z = class extends P {
     `];
 	}
 };
-q([I(), K("design:type", Object)], Z.prototype, "_config", void 0);
+Y([L(), J("design:type", Object)], ft.prototype, "_config", void 0);
 // src/editor/github-activity-card-editor.ts
-var Q = class extends P {
+var Q = class extends F {
 	setConfig(e) {
 		this._config = { ...e };
 	}
@@ -2333,9 +2331,9 @@ var Q = class extends P {
 		}));
 	}
 	render() {
-		if (!this._config) return D;
-		let e = this._config, t = this.hass ? et(this.hass) : [];
-		return w`
+		if (!this._config) return O;
+		let e = this._config, t = this.hass ? G(this.hass) : [];
+		return T`
       <div class="field-group">
         <label class="field-label" for="activity-entity">
           GitHub Repository Entity
@@ -2350,7 +2348,7 @@ var Q = class extends P {
           @change="${(e) => this._update({ entity: e.target.value.trim() })}"
         />
         <datalist id="activity-entity-list">
-          ${t.map((e) => w`<option value="${e}"></option>`)}
+          ${t.map((e) => T`<option value="${e}"></option>`)}
         </datalist>
         <p class="hint">
           Any sensor of the repository device works — the activity sensors are
@@ -2371,7 +2369,7 @@ var Q = class extends P {
       </div>
 
       <div class="section-label">Activity Chart</div>
-      ${ft(e, (e) => this._update(e))}
+      ${lt(e, (e) => this._update(e))}
 
       <div class="section-label">Visual Options</div>
       <label class="toggle-row">
@@ -2393,14 +2391,14 @@ var Q = class extends P {
     `;
 	}
 	static {
-		this.styles = [dt, pt];
+		this.styles = [ct, ut];
 	}
 };
-q([F({ attribute: !1 }), K("design:type", Object)], Q.prototype, "hass", void 0), q([I(), K("design:type", Object)], Q.prototype, "_config", void 0);
+Y([I({ attribute: !1 }), J("design:type", Object)], Q.prototype, "hass", void 0), Y([L(), J("design:type", Object)], Q.prototype, "_config", void 0);
 // src/components/github-activity-chart.ts
-var ht = 7, gt = 10, _t = 3e4, vt = 1e4, yt = 3, $ = class extends P {
+var pt = 7, mt = 10, ht = 3e4, gt = 1e4, _t = 3, $ = class extends F {
 	constructor(...e) {
-		super(...e), this.sources = {}, this.options = {}, this._days = [], this._loadState = "loading", this._requestId = 0, this._retryAt = 0, this._reconcileAttempts = 0, this._live = new Je(), this._chartRenderers = {
+		super(...e), this.sources = {}, this.options = {}, this._days = [], this._loadState = "loading", this._requestId = 0, this._retryAt = 0, this._reconcileAttempts = 0, this._live = new Ge(), this._chartRenderers = {
 			line: (e) => this._renderLine(e),
 			bar: (e) => this._renderBars(e)
 		};
@@ -2415,9 +2413,9 @@ var ht = 7, gt = 10, _t = 3e4, vt = 1e4, yt = 3, $ = class extends P {
 		clearTimeout(this._reconcileTimer), this._reconcileTimer = void 0;
 	}
 	_scheduleReconcile(e) {
-		this.isConnected && (this._reconcileAttempts >= yt || (this._reconcileAttempts += 1, this._cancelReconcile(), this._reconcileTimer = setTimeout(() => {
+		this.isConnected && (this._reconcileAttempts >= _t || (this._reconcileAttempts += 1, this._cancelReconcile(), this._reconcileTimer = setTimeout(() => {
 			this._reconcileTimer = void 0, e === this._requestKey && (this._requestKey = void 0, this._refresh());
-		}, vt)));
+		}, gt)));
 	}
 	_scheduleMidnightRefresh() {
 		clearTimeout(this._midnightTimer);
@@ -2430,7 +2428,7 @@ var ht = 7, gt = 10, _t = 3e4, vt = 1e4, yt = 3, $ = class extends P {
 		(e.has("hass") || e.has("sources") || e.has("options")) && this._refresh();
 	}
 	_resolved() {
-		return ze(this.options);
+		return Ie(this.options);
 	}
 	_refresh() {
 		let e = this.hass;
@@ -2441,23 +2439,23 @@ var ht = 7, gt = 10, _t = 3e4, vt = 1e4, yt = 3, $ = class extends P {
 			return;
 		}
 		this._live.observe(e.states, r);
-		let i = /* @__PURE__ */ new Date(), a = `${n.join(",")}#${Qe(e, r, t, i)}`;
+		let i = /* @__PURE__ */ new Date(), a = `${n.join(",")}#${Ye(e, r, t, i)}`;
 		if (a === this._requestKey || this._loadState === "error" && Date.now() < this._retryAt) return;
 		a !== this._reconcileKey && (this._cancelReconcile(), this._reconcileKey = a, this._reconcileAttempts = 0), this._requestKey = a;
 		let o = ++this._requestId;
-		this._loadState !== "ready" && (this._loadState = "loading"), $e(e, r, t, i).then((s) => {
-			o === this._requestId && (this._live.prune(s), this._days = Ze(Xe(s, this._live.entries()), this.sources, n, t, i), this._loadState = "ready", Ye(s, e.states, r) && this._scheduleReconcile(a));
+		this._loadState !== "ready" && (this._loadState = "loading"), Xe(e, r, t, i).then((s) => {
+			o === this._requestId && (this._live.prune(s), this._days = Je(qe(s, this._live.entries()), this.sources, n, t, i), this._loadState = "ready", Ke(s, e.states, r) && this._scheduleReconcile(a));
 		}).catch(() => {
-			o === this._requestId && (this._requestKey = void 0, this._retryAt = Date.now() + _t, this._loadState = "error");
+			o === this._requestId && (this._requestKey = void 0, this._retryAt = Date.now() + ht, this._loadState = "error");
 		});
 	}
 	render() {
 		let { range: e, metrics: t } = this._resolved(), n = t.filter((e) => this.sources[e]);
-		return w`
+		return T`
       <div class="activity">
         <div class="activity-header">
-          <span class="activity-title">Activity · ${z[e].label}</span>
-          ${this._loadState === "ready" ? this._renderLegend(n) : D}
+          <span class="activity-title">Activity · ${B[e].label}</span>
+          ${this._loadState === "ready" ? this._renderLegend(n) : O}
         </div>
         ${this._renderBody(n)}
       </div>
@@ -2465,22 +2463,22 @@ var ht = 7, gt = 10, _t = 3e4, vt = 1e4, yt = 3, $ = class extends P {
 	}
 	_renderBody(e) {
 		switch (this._loadState) {
-			case "no-sources": return w`<div class="activity-message">
+			case "no-sources": return T`<div class="activity-message">
           No activity sensors found for this repository.
         </div>`;
-			case "error": return w`<div class="activity-message">
+			case "error": return T`<div class="activity-message">
           Activity history unavailable.
         </div>`;
-			case "loading": return w`<div class="activity-message">Loading activity…</div>`;
+			case "loading": return T`<div class="activity-message">Loading activity…</div>`;
 			case "ready": return this._renderChart(e);
 		}
 	}
 	_renderLegend(e) {
-		return w`
+		return T`
       <div class="legend">
         ${e.map((e) => {
-			let t = this._days.reduce((t, n) => t + n.counts[e], 0), n = L[e];
-			return w`
+			let t = this._days.reduce((t, n) => t + n.counts[e], 0), n = R[e];
+			return T`
             <span class="legend-item" title="${t} ${n.label}">
               <span class="legend-dot" style="background:${n.color}"></span>
               ${n.label}
@@ -2493,11 +2491,11 @@ var ht = 7, gt = 10, _t = 3e4, vt = 1e4, yt = 3, $ = class extends P {
 	}
 	_renderChart(e) {
 		let { chartType: t } = this._resolved(), n = this._days.every((e) => e.total === 0);
-		return w`
+		return T`
       <div class="chart" role="img" aria-label="${this._ariaSummary(e)}">
         <div class="plot">
           ${this._chartRenderers[t](e)}
-          ${n ? w`<div class="chart-empty">No activity in this period</div>` : D}
+          ${n ? T`<div class="chart-empty">No activity in this period</div>` : O}
         </div>
         ${this._renderAxis()}
       </div>
@@ -2508,10 +2506,10 @@ var ht = 7, gt = 10, _t = 3e4, vt = 1e4, yt = 3, $ = class extends P {
 		return `grid-template-columns: repeat(${this._days.length}, 1fr)`;
 	}
 	_renderAxis() {
-		let e = Math.ceil(this._days.length / gt), t = this._days.length - 1;
-		return w`
+		let e = Math.ceil(this._days.length / mt), t = this._days.length - 1;
+		return T`
       <div class="axis" style="${this._columnsStyle()}">
-        ${this._days.map((n, r) => w`
+        ${this._days.map((n, r) => T`
             <span class="day-label ${n.inProgress ? "in-progress" : ""}">
               ${(t - r) % e === 0 ? this._axisLabel(n) : ""}
             </span>
@@ -2521,17 +2519,17 @@ var ht = 7, gt = 10, _t = 3e4, vt = 1e4, yt = 3, $ = class extends P {
 	}
 	_renderBars(e) {
 		let t = Math.max(0, ...this._days.map((e) => e.total));
-		return w`
+		return T`
       <div class="bars" style="${this._columnsStyle()}">
-        ${this._days.map((n) => w`
+        ${this._days.map((n) => T`
             <div
               class="bar ${n.inProgress ? "in-progress" : ""}"
               title="${this._dayTooltip(n, e)}"
             >
-              ${e.map((e) => n.counts[e] > 0 ? w`<div
+              ${e.map((e) => n.counts[e] > 0 ? T`<div
                       class="segment"
-                      style="height:${n.counts[e] / t * 100}%;background:${L[e].color}"
-                    ></div>` : D)}
+                      style="height:${n.counts[e] / t * 100}%;background:${R[e].color}"
+                    ></div>` : O)}
             </div>
           `)}
       </div>
@@ -2539,15 +2537,15 @@ var ht = 7, gt = 10, _t = 3e4, vt = 1e4, yt = 3, $ = class extends P {
 	}
 	_renderLine(e) {
 		let t = Math.max(0, ...this._days.flatMap((t) => e.map((e) => t.counts[e]))), n = this._days.length, r = (e) => (e + .5) / n * 100, i = (e) => 92 - (t > 0 ? e / t * 84 : 0), a = [...e].reverse(), o = this._days.findIndex((e) => e.inProgress), s = o === -1 ? n : o, c = (e, t, n, a) => {
-			if (n - t < 2) return D;
+			if (n - t < 2) return O;
 			let o = this._days.slice(t, n).map((n, a) => `${r(t + a)},${i(n.counts[e])}`).join(" ");
-			return T`<polyline
+			return E`<polyline
         class="series ${a ? "in-progress" : ""}"
-        stroke="${L[e].color}"
+        stroke="${R[e].color}"
         points="${o}"
       />`;
 		};
-		return w`
+		return T`
       <svg
         class="lines"
         viewBox="0 0 100 100"
@@ -2555,19 +2553,19 @@ var ht = 7, gt = 10, _t = 3e4, vt = 1e4, yt = 3, $ = class extends P {
         aria-hidden="true"
       >
         <line class="baseline" x1="0" x2="100" y1="${i(0)}" y2="${i(0)}" />
-        ${t > 0 ? T`<line class="gridline" x1="0" x2="100" y1="${i(t)}" y2="${i(t)}" />` : D}
-        ${a.map((e) => T`
+        ${t > 0 ? E`<line class="gridline" x1="0" x2="100" y1="${i(t)}" y2="${i(t)}" />` : O}
+        ${a.map((e) => E`
             ${c(e, 0, s, !1)}
-            ${o === -1 ? D : c(e, Math.max(0, o - 1), n, !0)}
+            ${o === -1 ? O : c(e, Math.max(0, o - 1), n, !0)}
           `)}
       </svg>
-      ${a.map((e) => this._days.map((t, n) => t.counts[e] > 0 ? w`<span
+      ${a.map((e) => this._days.map((t, n) => t.counts[e] > 0 ? T`<span
                 class="point ${t.inProgress ? "in-progress" : ""}"
-                style="left:${r(n)}%;top:${i(t.counts[e])}%;--point-color:${L[e].color}"
-              ></span>` : D))}
-      ${t > 0 ? w`<span class="y-max" style="top:${i(t)}%">${t}</span>` : D}
+                style="left:${r(n)}%;top:${i(t.counts[e])}%;--point-color:${R[e].color}"
+              ></span>` : O))}
+      ${t > 0 ? T`<span class="y-max" style="top:${i(t)}%">${t}</span>` : O}
       <div class="hover-columns" style="${this._columnsStyle()}">
-        ${this._days.map((t) => w`<div
+        ${this._days.map((t) => T`<div
               class="hover-column"
               title="${this._dayTooltip(t, e)}"
             ></div>`)}
@@ -2576,7 +2574,7 @@ var ht = 7, gt = 10, _t = 3e4, vt = 1e4, yt = 3, $ = class extends P {
 	}
 	_formatDay(e) {
 		let t = this.hass?.language;
-		return this._days.length <= ht ? e.toLocaleDateString(t, { weekday: "short" }) : e.toLocaleDateString(t, {
+		return this._days.length <= pt ? e.toLocaleDateString(t, { weekday: "short" }) : e.toLocaleDateString(t, {
 			day: "numeric",
 			month: "numeric"
 		});
@@ -2597,13 +2595,13 @@ var ht = 7, gt = 10, _t = 3e4, vt = 1e4, yt = 3, $ = class extends P {
 			weekday: "short",
 			day: "numeric",
 			month: "short"
-		})}: ${t.map((t) => `${e.counts[t]} ${L[t].label}`).join(", ")}`;
+		})}: ${t.map((t) => `${e.counts[t]} ${R[t].label}`).join(", ")}`;
 	}
 	_ariaSummary(e) {
-		return `Activity: ${e.map((e) => `${this._days.reduce((t, n) => t + n.counts[e], 0)} ${L[e].label}`).join(", ")}`;
+		return `Activity: ${e.map((e) => `${this._days.reduce((t, n) => t + n.counts[e], 0)} ${R[e].label}`).join(", ")}`;
 	}
 	_renderDataTable(e) {
-		return w`
+		return T`
       <table class="visually-hidden">
         <caption>
           Daily activity
@@ -2611,11 +2609,11 @@ var ht = 7, gt = 10, _t = 3e4, vt = 1e4, yt = 3, $ = class extends P {
         <thead>
           <tr>
             <th scope="col">Day</th>
-            ${e.map((e) => w`<th scope="col">${L[e].label}</th>`)}
+            ${e.map((e) => T`<th scope="col">${R[e].label}</th>`)}
           </tr>
         </thead>
         <tbody>
-          ${this._days.map((t) => w`
+          ${this._days.map((t) => T`
               <tr>
                 <th scope="row">
                   ${this._dayName(t, {
@@ -2624,7 +2622,7 @@ var ht = 7, gt = 10, _t = 3e4, vt = 1e4, yt = 3, $ = class extends P {
 			month: "long"
 		})}
                 </th>
-                ${e.map((e) => w`<td>${t.counts[e]}</td>`)}
+                ${e.map((e) => T`<td>${t.counts[e]}</td>`)}
               </tr>
             `)}
         </tbody>
@@ -2849,31 +2847,31 @@ var ht = 7, gt = 10, _t = 3e4, vt = 1e4, yt = 3, $ = class extends P {
   `;
 	}
 };
-q([F({ attribute: !1 }), K("design:type", Object)], $.prototype, "hass", void 0), q([F({ attribute: !1 }), K("design:type", typeof Partial > "u" ? Object : Partial)], $.prototype, "sources", void 0), q([F({ attribute: !1 }), K("design:type", Object)], $.prototype, "options", void 0), q([I(), K("design:type", Array)], $.prototype, "_days", void 0), q([I(), K("design:type", Object)], $.prototype, "_loadState", void 0);
+Y([I({ attribute: !1 }), J("design:type", Object)], $.prototype, "hass", void 0), Y([I({ attribute: !1 }), J("design:type", typeof Partial > "u" ? Object : Partial)], $.prototype, "sources", void 0), Y([I({ attribute: !1 }), J("design:type", Object)], $.prototype, "options", void 0), Y([L(), J("design:type", Array)], $.prototype, "_days", void 0), Y([L(), J("design:type", Object)], $.prototype, "_loadState", void 0);
 // src/index.ts
-var bt = "https://github.com/dmoo500/ha-github-card";
-console.info("%c GITHUB-CARD %c 0.1.2 ", "color: white; background: #24292e; font-weight: 700;", "color: #24292e; background: white; font-weight: 700;");
-var xt = [
+var vt = "https://github.com/dmoo500/ha-github-card";
+console.info("%c GITHUB-CARD %c 0.1.3 ", "color: white; background: #24292e; font-weight: 700;", "color: #24292e; background: white; font-weight: 700;");
+var yt = [
 	["ha-github-activity-chart", $],
-	["ha-github-card", Y],
-	["ha-github-card-editor", X],
-	["ha-github-activity-card", Z],
+	["ha-github-card", st],
+	["ha-github-card-editor", Z],
+	["ha-github-activity-card", ft],
 	["ha-github-activity-card-editor", Q]
 ];
-for (let [e, t] of xt) customElements.get(e) || customElements.define(e, t);
+for (let [e, t] of yt) customElements.get(e) || customElements.define(e, t);
 window.customCards ??= [], window.customCards.push({
 	type: "ha-github-card",
 	name: "GitHub Card",
 	description: "Display information from your GitHub repositories tracked via the GitHub integration.",
 	preview: !0,
-	documentationURL: bt
+	documentationURL: vt
 }, {
 	type: "ha-github-activity-card",
 	name: "GitHub Activity Card",
 	description: "Daily commits, pull requests and issues of a GitHub repository, based on the recorded sensor history.",
 	preview: !0,
-	documentationURL: bt
+	documentationURL: vt
 });
-export { Z as GithubActivityCard, Q as GithubActivityCardEditor, $ as GithubActivityChart, Y as GithubCard, X as GithubCardEditor };
+export { ft as GithubActivityCard, Q as GithubActivityCardEditor, $ as GithubActivityChart, st as GithubCard, Z as GithubCardEditor };
 
 //# sourceMappingURL=ha-github-card.js.map
