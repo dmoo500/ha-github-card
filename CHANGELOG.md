@@ -2,6 +2,14 @@
 
 All notable changes to this project are documented in this file.
 
+## [0.1.5] - 2026-12-28
+
+Maintenance release. The cards and their configuration are unchanged; no migration is needed.
+
+### Changed
+
+- Updated the tools used to build and check the cards.
+
 ## [0.1.4] - 2026-12-11
 
 Maintenance release. The cards and their configuration are unchanged; no migration is needed.
